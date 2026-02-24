@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">Student Profile</h1>
+    <div>
+        <a href="{{ url_for('students.edit', id=student.id) }}" class="btn btn-warning text-white shadow-sm">
+            <i class="fas fa-edit fa-sm text-white-50 me-2"></i> Edit Profile
+        </a>
+        <a href="{{ url_for('students.index') }}" class="btn btn-secondary shadow-sm ms-2">
+            <i class="fas fa-arrow-left fa-sm text-white-50 me-2"></i> Back to List
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-4">
+        <!-- Profile Picture Card -->
+        <div class="card shadow mb-4 text-center">
+            <div class="card-body p-5">
+                <img src="{{ url_for('static', filename='uploads/' + student.profile_image) }}" alt="Profile"
+                    class="student-profile-img mb-4">
+                <h4 class="fw-bold">{{ student.first_name }} {{ student.last_name }}</h4>
+                <p class="text-muted">{{ student.roll_number }}</p>
+                <span
+                    class="badge {% if student.status == 'Active' %}bg-success{% else %}bg-secondary{% endif %} px-3 py-2">
+                    {{ student.status }}
+                </span>
+            </div>
+            <div class="card-footer bg-light">
+                <p class="mb-0 small text-muted">Joined on {{ student.created_at.strftime('%B %d, %Y') }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <!-- Details Card -->
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Academic & Contact Information</h6>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3 border-bottom pb-2">
+                    <div class="col-sm-4 text-muted">Full Name</div>
+                    <div class="col-sm-8 fw-500">{{ student.first_name }} {{ student.last_name }}</div>
+                </div>
+                <div class="row mb-3 border-bottom pb-2">
+                    <div class="col-sm-4 text-muted">Roll Number</div>
+                    <div class="col-sm-8 fw-500">{{ student.roll_number }}</div>
+                </div>
+                <div class="row mb-3 border-bottom pb-2">
+                    <div class="col-sm-4 text-muted">Email</div>
+                    <div class="col-sm-8 fw-500">{{ student.email }}</div>
+                </div>
+                <div class="row mb-3 border-bottom pb-2">
+                    <div class="col-sm-4 text-muted">Phone</div>
+                    <div class="col-sm-8 fw-500">{{ student.phone or 'N/A' }}</div>
+                </div>
+                <div class="row mb-3 border-bottom pb-2">
+                    <div class="col-sm-4 text-muted">Department</div>
+                    <div class="col-sm-8 fw-500">{{ student.department or 'N/A' }}</div>
+                </div>
+                <div class="row mb-3 border-bottom pb-2">
+                    <div class="col-sm-4 text-muted">Current Year</div>
+                    <div class="col-sm-8 fw-500">{{ student.year or 'N/A' }}</div>
+                </div>
+                <div class="row mb-3 border-bottom pb-2">
+                    <div class="col-sm-4 text-muted">Gender</div>
+                    <div class="col-sm-8 fw-500">{{ student.gender or 'N/A' }}</div>
+                </div>
+                <div class="row mb-3 border-bottom pb-2">
+                    <div class="col-sm-4 text-muted">Date of Birth</div>
+                    <div class="col-sm-8 fw-500">{{ student.date_of_birth.strftime('%B %d, %Y') if student.date_of_birth
+                        else 'N/A' }}</div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-sm-4 text-muted">Address</div>
+                    <div class="col-sm-8 fw-500">{{ student.address or 'N/A' }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
